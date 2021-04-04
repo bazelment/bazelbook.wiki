@@ -28,6 +28,14 @@ The detailed documentation of `http_archive` can be found [here](https://docs.ba
 
 > Downloads a Bazel repository as a compressed archive file, decompresses it, and makes its targets available for binding.
 
+## Manage the source code under the same source tree
 
+Sometimes it's desirable to put the thrid party code as part of the source tree to ease the management, provide a unified source code view. Or simply because it's not convinievnt to have random external access in some corp environment.
+
+In such kind of scenarios, this mainly happens in two steps:
+1. Use external tool like `git submodule` to incoporate the third party code into the source tree.
+2. Use `local_repository` to make the workspace available to the main workspace.
+
+Let's use a concrete example to demonstrate the process.
 
 # Using a library that doesn't have bazel support
